@@ -1,0 +1,653 @@
+/* ==========================================================================
+   مطعم أم فارس – Landing Page Styles
+   Palette: Deep Brown (primary) · Mustard Gold (accent) · Warm Cream (surfaces)
+   Strictly no pink / rose / magenta / blush tones.
+   ========================================================================== */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  /* Primary – deep rich brown */
+  --brown-950: #2B0E03;
+  --brown-900: #3B1406;
+  --brown-800: #4A1C0B;
+  --brown-700: #5E2A12;
+  --brown-600: #6F3A1D;
+
+  /* Accent – warm golden amber / mustard gold */
+  --gold-600: #C87A14;
+  --gold-500: #D98A1C;
+  --gold-400: #E5A444;
+  --gold-300: #EFC37E;
+  --gold-200: #F6DDB0;
+
+  /* Surfaces – warm cream & ivory */
+  --bg: #FAF6F0;
+  --card: #FFFDF9;
+  --sand: #F4ECDF;
+  --sand-deep: #EDE2CE;
+  --border: #E8DCC9;
+  --border-strong: #D9C6A6;
+
+  /* Text */
+  --text: #2B1708;
+  --text-soft: #5B4636;
+  --muted: #8A7463;
+  --subtle: #A39382;
+
+  /* Status (non-pink) */
+  --danger: #9B2C1C;
+
+  --radius-xl: 30px;
+  --radius-lg: 18px;
+
+  --shadow-card: 0 1px 2px rgba(59, 20, 6, 0.05),
+                 0 14px 34px -16px rgba(59, 20, 6, 0.22);
+  --shadow-brown: 0 12px 26px -12px rgba(74, 28, 11, 0.7);
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[v-cloak] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body.app-body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  /* Warm golden glow from the top over a cream base */
+  background-image:
+    radial-gradient(900px 460px at 50% -10%, rgba(229, 164, 68, 0.18) 0%, rgba(229, 164, 68, 0) 70%),
+    linear-gradient(180deg, #FBF8F3 0%, var(--bg) 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ---------- 3. Loading screen ---------- */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--bg);
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.page-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-ring {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 3px solid var(--gold-200);
+  border-top-color: var(--gold-500);
+  animation: spin 0.8s linear infinite;
+}
+
+.loader-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- 4. Page + entrance animations ---------- */
+.page {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.page.is-ready {
+  opacity: 1;
+}
+
+.page.is-ready .reveal {
+  animation: fadeUp 0.7s var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 5. Layout ---------- */
+.page-container {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px 12px 28px;
+}
+
+/* Phone: full-width link-in-bio. Desktop: balanced centered card. */
+.profile-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* ---------- 6. Header / brand ---------- */
+.card-hero {
+  text-align: center;
+  padding: 36px 24px 26px;
+  /* Subtle section contrast: warm sand band fading into the card */
+  background: linear-gradient(180deg, var(--sand) 0%, var(--card) 100%);
+}
+
+/* Circular logo frame with gold ring + brown inner edge */
+.logo-frame {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 20px;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--gold-300) 0%, var(--gold-500) 45%, var(--gold-600) 100%);
+  box-shadow: 0 10px 24px -10px rgba(74, 28, 11, 0.55),
+              0 0 0 1px rgba(200, 122, 20, 0.25);
+}
+
+.logo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--brown-800);
+  pointer-events: none;
+}
+
+.logo-img,
+.logo-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--brown-800);
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.6;
+  color: var(--brown-800);
+}
+
+.hero-subtitle {
+  margin: 8px auto 0;
+  max-width: 34ch;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* Decorative divider between header and QR */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 40px;
+  color: var(--gold-500);
+}
+
+.ornament-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+
+.ornament-diamond {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+
+/* ---------- 7. QR code section ---------- */
+.qr-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 24px 8px;
+  text-align: center;
+}
+
+.qr-frame {
+  display: inline-block;
+  padding: 16px;
+  background: #FFFFFF;
+  border: 2px solid var(--gold-500);
+  border-radius: 24px;
+  box-shadow: 0 0 0 6px var(--sand),
+              0 14px 26px -18px rgba(74, 28, 11, 0.5);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+
+.qr-frame:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 6px var(--sand),
+              0 20px 32px -18px rgba(74, 28, 11, 0.6);
+}
+
+/* Canvas backing store is rendered at devicePixelRatio for crisp output. */
+.qr-canvas {
+  display: block;
+  width: 220px;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.qr-caption {
+  margin: 16px 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--brown-700);
+}
+
+.copy-btn {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 1px solid var(--gold-400);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--brown-800);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+              transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.copy-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--gold-600);
+}
+
+.copy-btn:hover {
+  background: var(--gold-200);
+  border-color: var(--gold-500);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -8px rgba(200, 122, 20, 0.6);
+}
+
+.copy-btn:active {
+  transform: scale(0.97);
+}
+
+.copy-btn.is-copied {
+  background: #FBF1DC;
+  border-color: var(--gold-500);
+  color: var(--brown-900);
+}
+
+/* ---------- 8. Action buttons ---------- */
+.actions {
+  display: grid;
+  gap: 12px;
+  padding: 24px 24px 8px;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 22px;
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out),
+              background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.btn-trailing {
+  width: 17px !important;
+  height: 17px !important;
+  opacity: 0.8;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Primary – rich brown, white text, gold hover */
+.btn-primary {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, var(--brown-700) 0%, var(--brown-800) 100%);
+  border: 1px solid var(--brown-900);
+  box-shadow: var(--shadow-brown);
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  color: var(--brown-950);
+  background: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-500) 100%);
+  border-color: var(--gold-600);
+  box-shadow: 0 16px 30px -12px rgba(200, 122, 20, 0.65);
+}
+
+.btn-primary:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-primary:hover .btn-trailing {
+  transform: translate(-2px, -2px);
+}
+
+/* Secondary – cream surface with gold border */
+.btn-secondary {
+  color: var(--brown-800);
+  background: var(--card);
+  border: 1.5px solid var(--gold-500);
+  box-shadow: 0 1px 2px rgba(59, 20, 6, 0.06);
+}
+
+.btn-secondary svg {
+  color: var(--gold-600);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  background: #FBF1DC;
+  border-color: var(--gold-600);
+  box-shadow: 0 12px 22px -14px rgba(200, 122, 20, 0.7);
+}
+
+/* ---------- 9. Social section ---------- */
+.social {
+  margin-top: 24px;
+  padding: 24px 24px 26px;
+  text-align: center;
+  background: var(--sand);
+  border-top: 1px solid var(--border);
+}
+
+.social-title {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-link {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--brown-800);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 1px 2px rgba(59, 20, 6, 0.05);
+  transition: transform 0.3s var(--ease-out), background-color 0.3s ease,
+              color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.social-link svg {
+  width: 22px;
+  height: 22px;
+}
+
+.social-link:hover {
+  transform: translateY(-3px);
+  color: var(--gold-300);
+  background: var(--brown-800);
+  border-color: var(--brown-800);
+  box-shadow: 0 12px 20px -10px rgba(74, 28, 11, 0.7);
+}
+
+.social-link:active {
+  transform: scale(0.94);
+}
+
+/* ---------- 10. Footer ---------- */
+.card-footer {
+  padding: 16px 24px 20px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--subtle);
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- 11. Toast notification ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--brown-900);
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--gold-600);
+  box-shadow: 0 16px 36px -12px rgba(43, 14, 3, 0.55);
+  transform: translateX(-50%);
+}
+
+.toast-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold-500);
+  color: var(--brown-950);
+}
+
+.toast-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.toast.is-error .toast-icon {
+  background: var(--danger);
+  color: #FFFFFF;
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition: opacity 0.35s ease, transform 0.35s var(--ease-out);
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translate(-50%, 16px);
+}
+
+/* ---------- 12. Responsive ---------- */
+@media (min-width: 480px) {
+  .page-container {
+    padding: 32px 20px 40px;
+  }
+}
+
+@media (min-width: 768px) {
+  .page-container {
+    align-items: center;
+    padding: 56px 24px;
+  }
+
+  .profile-card {
+    max-width: 480px;
+    box-shadow: 0 1px 2px rgba(59, 20, 6, 0.05),
+                0 32px 64px -32px rgba(59, 20, 6, 0.32);
+  }
+
+  .card-hero {
+    padding: 46px 32px 30px;
+  }
+
+  .logo-frame {
+    width: 148px;
+    height: 148px;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .ornament {
+    padding: 0 56px;
+  }
+
+  .qr-section,
+  .actions,
+  .social {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .qr-canvas {
+    width: 240px;
+  }
+}
+
+/* Small phones: tighter spacing, QR stays crisp */
+@media (max-width: 360px) {
+  .card-hero {
+    padding: 30px 18px 22px;
+  }
+
+  .logo-frame {
+    width: 118px;
+    height: 118px;
+  }
+
+  .hero-title {
+    font-size: 1.25rem;
+  }
+
+  .qr-section,
+  .actions,
+  .social {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .qr-canvas {
+    width: 190px;
+  }
+}
+
+/* Hover-only effects only where a pointer exists */
+@media (hover: none) {
+  .qr-frame:hover,
+  .copy-btn:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .social-link:hover {
+    transform: none;
+  }
+}
+
+/* ---------- 13. Accessibility ---------- */
+:focus-visible {
+  outline: 3px solid var(--gold-400);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .loader-ring {
+    animation-iteration-count: infinite !important;
+    animation-duration: 1.2s !important;
+  }
+}

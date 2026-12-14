@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="مطعم أم فارس: نكهة أصيلة وضيافة دافئة. امسحوا رمز QR للوصول المباشر إلى موقعنا وتابعونا على مواقع التواصل الاجتماعي." />
+  <meta name="theme-color" content="#4A1C0B" />
+  <title>مطعم أم فارس | الصفحة الرسمية</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (Play CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="app-body antialiased">
+
+  <div id="app">
+
+    <!-- Loading screen -->
+    <div class="page-loader" :class="{ 'is-hidden': !isLoading }" aria-live="polite">
+      <div class="loader-ring" aria-hidden="true"></div>
+      <p class="loader-text">جارٍ تحميل الصفحة...</p>
+    </div>
+
+    <!-- Main content -->
+    <main class="page" v-cloak :class="{ 'is-ready': !isLoading }">
+      <div class="page-container">
+
+        <article class="profile-card reveal" style="--d: 0ms">
+
+          <!-- Header / Brand -->
+          <header class="card-hero">
+            <div class="logo-frame">
+              <img
+                v-if="!logoFailed"
+                :src="assets.logo"
+                alt="شعار مطعم أم فارس"
+                class="logo-img"
+                width="128"
+                height="128"
+                decoding="async"
+                @error="logoFailed = true"
+              />
+              <!-- Fallback monogram if the remote logo cannot be loaded -->
+              <svg v-else class="logo-fallback" viewBox="0 0 120 120" aria-label="شعار مطعم أم فارس" role="img">
+                <circle cx="60" cy="60" r="60" fill="#4A1C0B" />
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#D98A1C" stroke-width="3" />
+                <path d="M60 30l6.2 14.6 15.8 1.3-12 10.3 3.6 15.4L60 63.8l-13.6 7.8 3.6-15.4-12-10.3 15.8-1.3z" fill="#D98A1C" />
+              </svg>
+            </div>
+
+            <h1 class="hero-title">{{ content.title }}</h1>
+            <p class="hero-subtitle">{{ content.subtitle }}</p>
+          </header>
+
+          <div class="ornament reveal" style="--d: 80ms" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <svg viewBox="0 0 12 12" class="ornament-diamond"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor" /></svg>
+            <span class="ornament-line"></span>
+          </div>
+
+          <!-- QR Code Section -->
+          <section class="qr-section reveal" style="--d: 140ms" aria-labelledby="qr-caption">
+            <div class="qr-frame">
+              <canvas ref="qrCanvas" class="qr-canvas" role="img" aria-label="رمز QR للوصول إلى موقع مطعم أم فارس"></canvas>
+            </div>
+            <p id="qr-caption" class="qr-caption">{{ content.qrCaption }}</p>
+
+            <button
+              type="button"
+              class="copy-btn"
+              :class="{ 'is-copied': copied }"
+              @click="copyLink"
+            >
+              <svg v-if="!copied" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span>{{ copied ? content.copiedLabel : content.copyLabel }}</span>
+            </button>
+          </section>
+
+          <!-- Action Buttons -->
+          <section class="actions reveal" style="--d: 220ms" aria-label="الروابط الرئيسية">
+            <a
+              :href="links.website"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18" />
+                <path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+              </svg>
+              <span>{{ content.primaryLabel }}</span>
+              <svg class="btn-trailing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 4h6v6" />
+                <path d="M20 4l-9 9" />
+                <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+              </svg>
+            </a>
+
+            <a
+              :href="links.drive"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="M21 15l-5-5L5 21" />
+              </svg>
+              <span>{{ content.secondaryLabel }}</span>
+            </a>
+          </section>
+
+          <!-- Social Media -->
+          <section class="social reveal" style="--d: 300ms" aria-labelledby="social-title">
+            <p id="social-title" class="social-title">{{ content.socialTitle }}</p>
+            <ul class="social-list">
+              <li v-for="item in socials" :key="item.key">
+                <a
+                  :href="item.href"
+                  :target="item.href === '#' ? null : '_blank'"
+                  :rel="item.href === '#' ? null : 'noopener noreferrer'"
+                  class="social-link"
+                  :aria-label="item.label"
+                  :title="item.label"
+                  @click="onSocialClick(item, $event)"
+                >
+                  <!-- WhatsApp -->
+                  <svg v-if="item.key === 'whatsapp'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.5L3 21z" />
+                    <path d="M9.2 8.8c-.2.3-.3.7-.2 1.1.4 1.5 1.9 3.6 4.3 4.6.5.2 1 .1 1.3-.2l.5-.6c.2-.3.1-.6-.2-.8l-1.5-.8c-.3-.1-.6 0-.8.2l-.4.5c-.9-.4-1.7-1.2-2.1-2.1l.5-.4c.2-.2.3-.5.2-.8L9.9 8.6c-.1-.3-.5-.4-.7-.2z" />
+                  </svg>
+                  <!-- Facebook -->
+                  <svg v-else-if="item.key === 'facebook'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.3-1.4 1.4-1.4h1.5V5.3c-.3 0-1.1-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7V11H9v2.8h2.4" />
+                  </svg>
+                  <!-- Instagram -->
+                  <svg v-else-if="item.key === 'instagram'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r=".6" fill="currentColor" />
+                  </svg>
+                  <!-- TikTok -->
+                  <svg v-else-if="item.key === 'tiktok'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 3v11.2a3.8 3.8 0 1 1-3.8-3.8" />
+                    <path d="M14 3c.3 2.7 2.1 4.6 5 4.9" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <footer class="card-footer">
+            © {{ yearLabel }} مطعم أم فارس · جميع الحقوق محفوظة
+          </footer>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- Toast notification -->
+    <transition name="toast">
+      <div
+        v-if="toast.visible"
+        class="toast"
+        :class="{ 'is-error': toast.type === 'error' }"
+        role="status"
+        aria-live="polite"
+      >
+        <span class="toast-icon" aria-hidden="true">
+          <svg v-if="toast.type !== 'error'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+          <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </span>
+        <span>{{ toast.message }}</span>
+      </div>
+    </transition>
+
+  </div>
+
+  <!-- Vue.js 3 (global build) -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+  <!-- QRious: canvas-based QR code generator -->
+  <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+  <!-- Application logic -->
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -61,7 +61,7 @@
           copyLabel: 'نسخ الرابط',
           copiedLabel: 'تم النسخ',
           primaryLabel: 'زيارة الموقع الرسمي',
-          secondaryLabel: 'معرض الصور',
+          secondaryLabel: 'صور المنيو',
           socialTitle: 'تابعونا على مواقع التواصل',
           toastCopied: 'تم نسخ الرابط بنجاح',
           toastCopyFailed: 'تعذّر نسخ الرابط، حاولوا مرة أخرى',
